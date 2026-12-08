@@ -31,7 +31,7 @@
 dotnet add package SharpRedis
 ```
 
-连接到本地 Redis，写入并读取一个键。
+连接到本地 Redis，写入并读取一个Key。
 
 ```csharp
 using SharpRedis;
@@ -51,7 +51,7 @@ var greeting = await redis.String.GetAsync("greeting");
 | 基础数据类型 | `redis.String`、`redis.Hash`、`redis.List`、`redis.Set`、`redis.SortedSet` |
 | 专用数据类型 | `redis.Bitmap`、`redis.Stream`、`redis.HyperLogLog`、`redis.Geo`、`redis.Array` |
 | 发布订阅与脚本 | `redis.PubSub`、`redis.Script`（Lua）、`redis.Func`（Redis Functions） |
-| 键、连接与服务端 | `redis.Key`、`redis.Connection`、`redis.Server` |
+| Key、连接与服务端 | `redis.Key`、`redis.Connection`、`redis.Server` |
 | 概率型数据结构 | `redis.Modules.Bloom`（布隆过滤器）、`redis.Modules.Cuckoo`（布谷鸟过滤器） |
 
 ## 连接模式
@@ -135,7 +135,7 @@ var results = transaction.Exec();
 
 ### 客户端缓存
 
-使用内置缓存按键前缀匹配。以下示例缓存 `profile:` 开头的键，缓存时长为 1 分钟。
+使用内置缓存按Key前缀匹配。以下示例缓存 `profile:` 开头的Key，缓存时长为 1 分钟。
 
 ```csharp
 using System;
@@ -208,8 +208,8 @@ unityContainer.AddSharpRedisStandalone("host=127.0.0.1,port=6379", serviceName: 
 | `password` | 未设置 | Redis 认证密码。 |
 | `encoding` | `utf-8` | 数据编码。 |
 | `connectname` | 空字符串 | 连接名称前缀。 |
-| `prefix` | 未设置 | 自动添加到 Redis 键前的前缀。 |
-| `suffix` | 未设置 | 自动添加到 Redis 键后的后缀。 |
+| `prefix` | 未设置 | 自动添加到 Redis Key 前的前缀。 |
+| `suffix` | 未设置 | 自动添加到 Redis Key 后的后缀。 |
 | `database` | `0` | 默认数据库编号。 |
 | `commandtimeout` | `60000` | 命令执行超时，单位为毫秒。 |
 | `heartbeatinterval` | `60000` | 心跳间隔，单位为毫秒。 |
